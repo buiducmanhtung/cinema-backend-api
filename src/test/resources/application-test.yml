@@ -1,0 +1,44 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+
+logging:
+  level:
+    com.cinema.booking: INFO
+    org.hibernate.SQL: WARN
+
+app:
+  timezone: Asia/Ho_Chi_Minh
+  security:
+    jwt:
+      secret: test-jwt-secret-key-at-least-32-characters-long-2026
+      access-token-ttl-minutes: 15
+      refresh-token-ttl-days: 7
+    login:
+      max-failed-attempts: 5
+      lock-duration-minutes: 15
+    password-reset-ttl-minutes: 30
+  business:
+    cleanup-minutes: 15
+    booking-close-before-minutes: 15
+    hold-ttl-minutes: 10
+    max-seats-per-hold: 8
+    max-pending-bookings: 2
+    max-bulk-showtimes: 50
+    cancel-paid-before-minutes: 120
+    max-paid-cancels-per-month: 3
+    check-in-before-minutes: 60
+    check-in-after-minutes: 30
+    seat-multipliers:
+      standard: 1.0
+      vip: 1.25
+      couple: 2.0
+  payment:
+    mock-webhook-secret: test-mock-webhook-hmac-secret-key-2026
+    reconcile-after-minutes: 5
+  ticket:
+    qr-secret: test-ticket-qr-hmac-secret-key-2026

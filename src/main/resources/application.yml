@@ -1,0 +1,95 @@
+spring:
+  application:
+    name: cinema-booking-api
+
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/cinema_booking}
+    username: ${SPRING_DATASOURCE_USERNAME:cinema}
+    password: ${SPRING_DATASOURCE_PASSWORD:cinema_secret}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+        format_sql: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      timeout: 3s
+
+  mail:
+    host: ${SPRING_MAIL_HOST:localhost}
+    port: ${SPRING_MAIL_PORT:1025}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+
+  jackson:
+    time-zone: UTC
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${APP_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: when_authorized
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+app:
+  timezone: Asia/Ho_Chi_Minh
+  security:
+    jwt:
+      secret: ${JWT_SECRET:change-me-in-env-at-least-32-characters-long-secret-key}
+      access-token-ttl-minutes: 15
+      refresh-token-ttl-days: 7
+    login:
+      max-failed-attempts: 5
+      lock-duration-minutes: 15
+    password-reset-ttl-minutes: 30
+  business:
+    cleanup-minutes: 15
+    booking-close-before-minutes: 15
+    hold-ttl-minutes: 10
+    max-seats-per-hold: 8
+    max-pending-bookings: 2
+    max-bulk-showtimes: 50
+    cancel-paid-before-minutes: 120
+    max-paid-cancels-per-month: 3
+    check-in-before-minutes: 60
+    check-in-after-minutes: 30
+    seat-multipliers:
+      standard: 1.0
+      vip: 1.25
+      couple: 2.0
+  payment:
+    mock-webhook-secret: ${MOCK_WEBHOOK_SECRET:mock-webhook-hmac-secret-key-2026}
+    reconcile-after-minutes: 5
+  ticket:
+    qr-secret: ${TICKET_QR_SECRET:ticket-qr-hmac-secret-key-2026}
